@@ -2,7 +2,14 @@
 """一个简单的 Python 示例 demo：猜数字游戏"""
 
 import random
+import fastapi
+import uvicorn
+import cal
+app=fastapi.FastAPI()
 
+@app.get("/")
+def read_root():
+    return {"Hello": "World"}
 
 def generate_secret(low: int = 1, high: int = 100) -> int:
     """生成一个随机数作为答案"""
@@ -38,6 +45,21 @@ def main():
     secret = generate_secret()
     guess_number(secret)
 
+def table()->tuple[int,int]:
+    for j in range(1,10):
+        for i in range(1,j+1):
+            print(f"{j}*{i}={j*i}",end="\t")
+        print("\n")
+    return 1,2
+
+
+
 
 if __name__ == "__main__":
-    main()
+    # main()
+    # uvicorn.run(app,host="0.0.0.0",port=8000)
+    # print("hello world", cal.add(1,2))
+    # print("hello world", cal.sub(1,2))
+    # print("hello world", cal.mul(1,2))
+    # print("hello world", cal.div(1,2))
+    table()
